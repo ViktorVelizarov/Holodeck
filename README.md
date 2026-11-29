@@ -4,13 +4,13 @@ This repo describes the work I did on the Holodeck during my internship at the T
 
 ## What is the Holodeck
 
-The Holodeck is an AI-powered XR tool where multiple people can work together in the same virtual space and build a 3D scene with their voice and hand gestures. You can say something like "put a table in front of me", and an AI on the server turns that into commands that spawn, move or change objects in the scene. It's developed at the Trans Realities Lab as a way to let people easily collaborate on creating/designing different environments.
+The Holodeck is an AI-powered XR collaboration tool where multiple people can work together in the same virtual space and build a 3D scene with their voice and hand gestures. You can say something like "put a table in front of me", and an AI on the server turns that into commands that spawn, move or change objects in the scene. It's developed at the Trans Realities Lab as a way to let people easily collaborate online on creating/designing different environments.
 
 https://github.com/user-attachments/assets/8ad09a5a-558b-4e15-b4d1-13a17b73ee4d
 
 *A demo of the Unreal Engine version: objects are moved, spawned, and deleted with voice commands.*
 
-The first version was built in Unreal Engine, which looks great but only runs on a powerful PC. In the second half of my internship we rebuilt it as a WebXR app that runs in the browser of a standalone headset like the Meta Quest, so no PC is needed.
+The first version of the Holodeck was built in Unreal Engine, which looks great but only runs on a powerful PC. In the second half of my internship, we rebuilt it as a WebXR app that runs in the browser of a standalone headset like the Meta Quest, so no PC is needed.
 
 ![The Unreal Engine version and the WebXR version of the Holodeck](images/holodeck-versions.png)
 *Left: the Unreal Engine version. Right: the WebXR version.*
@@ -34,10 +34,10 @@ I was one of two student developers on the Holodeck and worked on the following 
 
 **Tech used:** Unreal Engine, Node.js, VaRest plugin
 
-The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into structured JSON commands (SPAWN, EDIT, DELETE, UNDO, REDO). I implemented the connection between the Node server and the Unreal Engine. To do so, I created a script in Unreal Engine that receives the JSON commands array over HTTP using the VaRest plugin. The script parses the array and runs each command through its own logic: SPAWN creates an object with the given position, rotation, and scale; EDIT changes only the values that were sent and keeps the rest; and DELETE removes the object. The given commands are executed on the currently pointed-at object. UNDO and REDO reverse or repeat the whole last batch of commands, not just one.
+The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into structured JSON commands (SPAWN, EDIT, DELETE, UNDO, REDO) which are then sent over to Unreal Engine to be executed on objects in the VR scene. I implemented the connection between the Node server and the Unreal Engine. To do so, I created a script in Unreal Engine that receives the JSON commands array over HTTP using the VaRest plugin. The script parses the array and runs each command through its own logic: SPAWN creates an object with the given position, rotation, and scale; EDIT changes only the values that were sent and keeps the rest; and DELETE removes the object. The given commands are executed on the currently pointed-at object. UNDO and REDO reverse or repeat the whole last batch of commands, not just one.
 
 ![The voice pipeline and the Blueprint that runs the commands](images/ue-voice-pipeline.png)
-*Left: the voice pipeline, with my part circled. Right: the Blueprint that runs the commands.*
+*Left: showing which part of the system I worked on. Right: The Unreal Engine script
 
 ### 2. VR navigation and hand tracking
 
