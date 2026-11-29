@@ -52,7 +52,7 @@ I added controller-free movement: a right-hand pinch teleports you, and a left-h
 
 **Tech used:** TypeScript, Vite, Babylon.js, WebXR, Colyseus
 
-I set up the WebXR project and was responsible for moving the frontend(VR scene and all of it's UI features) from Unreal Engine to the web. It's a TypeScript/Vite app built on Babylon.js. It runs in the browser of a standalone headset like the Meta Quest and connects to our server through Colyseus. On top of that, I built all the VR interaction: hand tracking, gesture recognition, teleporting, object highlighting, info popups, gizmos. Making a fist locks the object, and other users in the same session see who locked it. Locked objects get move, rotate and scale gizmos made for VR. Object changes are synced to everyone in the room when you let go.
+I set up the WebXR project and was responsible for moving the frontend(VR scene and all of it's UI features) from Unreal Engine to the web. It's a TypeScript/Vite app built on Babylon.js. It runs in the browser of a standalone headset like the Meta Quest and connects to our server through Colyseus. On top of that, I built all the VR interaction features in the new web environment: hand tracking, gesture recognition, teleporting, object highlighting, info popups, gizmos. Making a fist locks the object, and other users in the same session see who locked it and can't interact with it. Locked objects get move, rotate and scale gizmos made for VR. Object changes are synced to everyone in the room when you let go.
 
 https://github.com/user-attachments/assets/00477ff3-b58e-489c-b687-5e675459b843
 
@@ -62,7 +62,7 @@ https://github.com/user-attachments/assets/00477ff3-b58e-489c-b687-5e675459b843
 
 **Tech used:** TypeScript, Babylon.js
 
-The Holodeck's AI gets a JSON context explaining the scene and its objects so it can understand commands like "put a table in front of me", but sending it every object on every request wastes bandwidth and tokens. So I built a system that gives each visible object a relevance score from 0 to 1 every frame, based on how close it is, how close it is to where you're looking, and how close it is to where you're pointing. Only objects that score 0.6 or higher are sent to the AI. I also made a debug view that colors the important objects green and the rest red.
+The Holodeck's AI on the server gets a JSON context explaining the scene and its objects so it knows what the scene looks like at any point of time and can understand commands like "put chairs around the table here". But sending it every object on every request wastes bandwidth and tokens, so there needs to be some way to only send relevant objects' information to the AI. I built a system that gives each visible object a relevance score from 0 to 1 every frame, based on how close it is, how close it is to where you're looking, and how close it is to where you're pointing. Only objects that score 0.6 or higher are sent to the AI. I also made a debug view that colors the important objects green and the rest red.
 
 https://github.com/user-attachments/assets/d5640645-429d-4a94-82e8-c64e035ed68e
 
@@ -72,9 +72,9 @@ https://github.com/user-attachments/assets/d5640645-429d-4a94-82e8-c64e035ed68e
 
 **Tech used:** Node.js, MeshyAI API, BullMQ, Redis, MinIO, meshoptimizer, Puppeteer, Python (FastAPI), RAM++, ChromaDB, Ollama
 
-Users can add objects that don't exist in the scene or in the predefined objects database yet, just by describing them. The server sends the description to MeshyAI's text-to-3D API. MeshyAI calls our webhook when the model is ready. The model is then downloaded and simplified from hundreds of thousands of triangles to about 10k, so it runs smoothly on a standalone headset. Finally, it's uploaded to our MinIO storage and swapped in for the placeholder.
+There is a list of predefined objects for use, but users can also add custom objects to the scene just by describing them with a voice command, example, "spawn a tree in front of me". The server sends the description to MeshyAI's text-to-3D API. MeshyAI calls our webhook when the 3D model is ready. The model is then downloaded and simplified from hundreds of thousands of triangles to about 10k, so it runs smoothly on a standalone headset. Finally, it's uploaded to our MinIO file storage and swapped in for the placeholder in the VR scene.
 
-Since generating takes time, I also built a pipeline that labels every new mesh so it can be reused. It renders each newly generated mesh from six sides in a headless browser and takes 6 pictures, which are then sent to a RAM++ vision model that tags what it sees in those images. The tags are saved in ChromaDB. When someone later asks for something similar, the existing mesh is reused instead of generating a new one.
+In order for the custom objects created by users to later be reused, for example when the user says "spawn a tree" again, there needs to be a way to label them after they're generated. I built a script that labels every new 3D model, so it can be reused. It renders each newly generated model from six sides in a headless browser and takes 6 pictures, which are then sent to a RAM++ vision model that tags what it sees in those images. The tags are saved in ChromaDB. When someone later asks to spawn an object, first the database is searched for an object with similar tags, and it is spawned if available instead of generating a new custom object.
 
 ![The placeholder box while generating, then the finished mesh](images/meshgen-placeholder-to-mesh.png)
 *The placeholder box while the mesh is generating, and the finished mesh.*
