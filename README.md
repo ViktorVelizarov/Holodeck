@@ -82,7 +82,7 @@ There is a list of predefined objects for use, but users can also add custom obj
 
 In order for the custom objects created by users to later be reused, for example, when the user says "spawn a tree" again, there needs to be a way to label them after they're generated. I built a script that labels every new 3D model, so it can be reused. It renders each newly generated model from six sides in a headless browser and takes 6 pictures, which are then sent to a RAM++ vision model that tags what it sees in those images. The tags are saved in ChromaDB. When someone later asks to spawn an object, first the database is searched for an object with similar tags, and it is spawned if available instead of generating a new custom object.
 
-<img width="1152" height="766" alt="image" src="https://github.com/user-attachments/assets/3d7519b6-f224-4816-bef0-971014f97cf0" />
+![The new mesh rendered from six sides](images/labelling-six-views.png)
 *The labelling script renders every new 3D model from six sides.*
 
 <img width="563" height="452" alt="image" src="https://github.com/user-attachments/assets/cd9c9771-4c03-4f4b-b5c4-631111bbd236" />
