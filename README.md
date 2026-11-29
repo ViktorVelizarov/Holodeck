@@ -1,6 +1,6 @@
 # Intro
 
-This repo describes the work I did on the Holodeck during my one-year internship at the Trans Realities Lab (2025-2026). The code belongs to the lab, so I can't showcase it publicly in my profile. Instead, I wrote down what I built and added screenshots of it as a way to showcase my work.
+This repo describes the work I did on the Holodeck during my one-year internship at the Trans Realities Lab (2025-2026). The code belongs to the lab, so I can't showcase it publicly in my profile. Instead, I wrote down this short summary to showcase what I worked on. If you want a more in-depth explanation, you can check the documentation folder, where I fully explain my process of implementing the said tasks.
 
 ## What is the Holodeck
 
