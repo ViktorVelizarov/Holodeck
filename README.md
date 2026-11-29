@@ -28,8 +28,6 @@ I was one of two student developers on the Holodeck and worked on the following 
 5. [Mesh importance system](#5-mesh-importance-system)
 6. [Text-to-3D generation and mesh labelling](#6-text-to-3d-generation-and-mesh-labelling)
 
-We worked in 3-week sprints and showed our progress to the stakeholder along the way. We used Trello for our tickets and worked in separate Git branches per feature.
-
 ### 1. Voice-controlled object manipulation
 
 **Tech used:** Unreal Engine Blueprints, VaRest plugin, JSON over HTTP
