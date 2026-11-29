@@ -14,9 +14,7 @@ The first version was built in Unreal Engine, which looks great but only runs on
 
 ## My role in the project
 
-I was one of two student developers on the Holodeck. In the Unreal Engine phase I was also the team's Scrum Master, and we started by researching and comparing text-to-3D models, speech-to-text services and databases to choose the tech for the platform. In the WebXR phase I was responsible for the VR client, while my teammate built the core 3D web engine.
-
-I was responsible for these features:
+I was one of two student developers on the Holodeck and worked on the following features:
 
 **Unreal Engine version**
 
@@ -30,13 +28,13 @@ I was responsible for these features:
 5. [Mesh importance system](#5-mesh-importance-system)
 6. [Text-to-3D generation and mesh labelling](#6-text-to-3d-generation-and-mesh-labelling)
 
-We worked in 3-week sprints and showed our progress to the stakeholder along the way. We used Trello (later Notion) for our tickets and worked in separate Git branches per feature.
+We worked in 3-week sprints and showed our progress to the stakeholder along the way. We used Trello for our tickets and worked in separate Git branches per feature.
 
 ### 1. Voice-controlled object manipulation
 
 **Tech used:** Unreal Engine Blueprints, VaRest plugin, JSON over HTTP
 
-The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into JSON commands. I built the Unreal Engine side that receives these commands over HTTP and executes them. It's a Blueprint system (the lab asked for Blueprints instead of C++ so more people could work on it) that loops through a batch of commands and runs SPAWN, EDIT, DELETE, UNDO or REDO for each one. An EDIT only contains the values that change, and the Blueprint fills in the rest from the object's current transform, which keeps the LLM's job simple. Undo and redo work on whole batches, using two stacks and a list of batch sizes.
+The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into JSON commands. I built the Unreal Engine side that receives these commands over HTTP and executes them. It's a Blueprint system that loops through a batch of commands and runs SPAWN, EDIT, DELETE, UNDO or REDO for each one. 
 
 ![The voice pipeline and the Blueprint that runs the commands](images/ue-voice-pipeline.png)
 
