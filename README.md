@@ -55,22 +55,26 @@ I added controller-free movement: a right-hand pinch teleports you, and a left-h
 I set up the WebXR project and was responsible for moving the frontend(VR scene and all of it's UI features) from Unreal Engine to the web. It's a TypeScript/Vite app built on Babylon.js. It runs in the browser of a standalone headset like the Meta Quest and connects to our server through Colyseus. On top of that, I built all the VR interaction: hand tracking, gesture recognition, teleporting, object highlighting, info popups, gizmos. Making a fist locks the object, and other users in the same session see who locked it. Locked objects get move, rotate and scale gizmos made for VR. Object changes are synced to everyone in the room when you let go.
 
 https://github.com/user-attachments/assets/00477ff3-b58e-489c-b687-5e675459b843
+
 *Locking an object and moving, rotating and scaling it with the VR gizmos.*
 
 ### 4. Mesh importance system
 
 **Tech used:** TypeScript, Babylon.js
 
-The Holodeck's AI looks at the scene to understand commands like "put a table in front of me", but sending it every object on every request wastes bandwidth and tokens. So I built a system that gives each visible object a relevance score from 0 to 1 every frame, based on how close it is, how close it is to where you're looking and how close it is to where you're pointing. Only objects that score 0.6 or higher are sent to the AI. I also made a debug view that colors the important objects green and the rest red.
+The Holodeck's AI gets a JSON context explaining the scene and its objects so it can understand commands like "put a table in front of me", but sending it every object on every request wastes bandwidth and tokens. So I built a system that gives each visible object a relevance score from 0 to 1 every frame, based on how close it is, how close it is to where you're looking, and how close it is to where you're pointing. Only objects that score 0.6 or higher are sent to the AI. I also made a debug view that colors the important objects green and the rest red.
 
 https://github.com/user-attachments/assets/d5640645-429d-4a94-82e8-c64e035ed68e
+
 *The debug view in action: green objects get sent to the AI, red ones don't.*
 
-### 5. Text-to-3D generation and mesh labelling
+### 5. Custom 3D object generation + labelling
 
 **Tech used:** Node.js, MeshyAI API, BullMQ, Redis, MinIO, meshoptimizer, Puppeteer, Python (FastAPI), RAM++, ChromaDB, Ollama
 
-This pipeline turns a text prompt into a 3D object in the shared room. Everyone in the room immediately sees a placeholder box while a worker sends the prompt to MeshyAI. When MeshyAI calls our webhook back 30-120 seconds later, the model is downloaded, simplified to about 10k triangles, uploaded to MinIO and swapped in for the placeholder. After that, a labelling job renders the mesh from six sides in headless Chromium, tags the renders with the RAM++ vision model and saves the tags and a prompt embedding in ChromaDB. When someone later asks for something similar, the saved mesh is reused instead of generating a new one.
+Users can add objects that don't exist in the scene or in the predefined objects database yet, just by describing them. The server sends the description to MeshyAI's text-to-3D API. MeshyAI calls our webhook when the model is ready. The model is then downloaded and simplified from hundreds of thousands of triangles to about 10k, so it runs smoothly on a standalone headset. Finally, it's uploaded to our MinIO storage and swapped in for the placeholder.
+
+Since generating takes time, I also built a pipeline that labels every new mesh so it can be reused. It renders each newly generated mesh from six sides in a headless browser and takes 6 pictures, which are then sent to a RAM++ vision model that tags what it sees in those images. The tags are saved in ChromaDB. When someone later asks for something similar, the existing mesh is reused instead of generating a new one.
 
 ![The placeholder box while generating, then the finished mesh](images/meshgen-placeholder-to-mesh.png)
 *The placeholder box while the mesh is generating, and the finished mesh.*
