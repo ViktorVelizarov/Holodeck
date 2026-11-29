@@ -86,4 +86,5 @@ In order for the custom objects created by users to later be reused, for example
 *The labelling script renders every new 3D model from six sides.*
 
 ![Tags generated for the mesh](images/labelling-tags.png)
+
 *The tags the RAM++ AI model came up with for this tree.*
