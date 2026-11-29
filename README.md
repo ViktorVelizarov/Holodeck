@@ -43,12 +43,12 @@ The user's speech is transcribed with Whisper, and an LLM on our Node.js server 
 
 **Tech used:** Unreal Engine, Meta Quest 2
 
-I added controller-free movement: a right-hand pinch teleports you, and a left-hand pinch moves you left or right in snap turns. For hand pointing, a line trace goes out from your index finger every frame, and the hit location and the tag of the object you point at are sent to the Node.js server. That gives the LLM enough context for commands like "spawn a cube here" or "delete this". I also added info widgets that float above every spawned object, containing coordinates, name, shape, and other information, and always face the user.
+I added controller-free movement: a right-hand pinch teleports you, and a left-hand pinch rotates you in a chosen direction. For hand pointing, a line trace goes out from your index finger every frame, and the hit location and the tag of the object you point at are sent to the Node.js server. That gives the LLM context for commands like "spawn a cube here" or "delete this". I also added info widgets that float above every spawned object, containing coordinates, name, shape, and other information, and always face the user.
 
 ![Teleporting with a hand gesture](images/ue-hand-teleport.png)
 *Teleporting with a hand gesture.*
 
-### 3. WebXR interaction layer
+### 3. Migrating the app from Unreal Engine to web
 
 **Tech used:** TypeScript, Vite, Babylon.js, WebXR, Colyseus
 
