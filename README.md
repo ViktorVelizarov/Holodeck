@@ -50,9 +50,9 @@ I added controller-free movement: a right-hand pinch teleports you, and a left-h
 
 ### 3. WebXR interaction layer
 
-**Tech used:** TypeScript, Babylon.js, WebXR hand tracking, Colyseus
+**Tech used:** TypeScript, Vite, Babylon.js, WebXR, Colyseus
 
-I built everything the user does with their hands in the VR app. A ray from the right hand highlights the object you point at, and after a second a panel with its position, rotation and scale appears next to it. Making a fist (or pulling the trigger) locks the object through the Colyseus server, and other users see who locked it. Locked objects get move, rotate and scale gizmos made for VR: they scale with distance so they always look the same size, and the move and scale handles have bigger invisible hitboxes so they're easy to grab. Changes are synced to everyone in the room when you let go. The fist is detected by comparing the hand's joint distances with a recorded template.
+I set up the WebXR project and was responsible for moving the frontend(VR scene and all of it's UI features) from Unreal Engine to the web. It's a TypeScript/Vite app built on Babylon.js. It runs in the browser of a standalone headset like the Meta Quest and connects to our server through Colyseus. On top of that, I built all the VR interaction: hand tracking, gesture recognition, teleporting, object highlighting, info popups, gizmos. Making a fist locks the object, and other users in the same session see who locked it. Locked objects get move, rotate and scale gizmos made for VR. Object changes are synced to everyone in the room when you let go.
 
 https://github.com/user-attachments/assets/00477ff3-b58e-489c-b687-5e675459b843
 *Locking an object and moving, rotating and scaling it with the VR gizmos.*
