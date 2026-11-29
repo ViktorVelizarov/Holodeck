@@ -1,19 +1,17 @@
 # Intro
 
-This repo describes the work I did on the Holodeck during my one-year internship at the Trans Realities Lab (2025-2026). The code belongs to the lab, so I can't showcase it publicly in my profile. Instead, I wrote down this short summary to showcase what I worked on. If you want a more in-depth explanation, you can check the documentation folder, where I fully explain my process of implementing the said tasks.
+This repo describes the work I did on the Holodeck during my internship at the Trans Realities Lab. The code belongs to the lab, so I can't showcase it publicly in my profile. Instead, I wrote down this short summary to showcase what I worked on. If you want a more in-depth explanation, you can check the documentation folder, where I fully explain my process of implementing the said tasks.
 
 ## What is the Holodeck
 
-The Holodeck is an AI-powered XR tool where multiple people can work together in the same virtual space and build a 3D scene with their voice and hand gestures. You can say something like "put a table in front of me", and an AI on the server turns that into commands that spawn, move or change objects in the scene. It's developed at the Trans Realities Lab, Design Academy Eindhoven's research lab for collaborative XR.
+The Holodeck is an AI-powered XR tool where multiple people can work together in the same virtual space and build a 3D scene with their voice and hand gestures. You can say something like "put a table in front of me", and an AI on the server turns that into commands that spawn, move or change objects in the scene. It's developed at the Trans Realities Lab as a way to let people easily collaborate on creating/designing different environments.
 
 https://github.com/user-attachments/assets/8ad09a5a-558b-4e15-b4d1-13a17b73ee4d
-
-*A demo of the Unreal Engine version: objects are moved, spawned and deleted with voice commands.*
+*A demo of the Unreal Engine version: objects are moved, spawned, and deleted with voice commands.*
 
 The first version was built in Unreal Engine, which looks great but only runs on a powerful PC. In the second half of my internship we rebuilt it as a WebXR app that runs in the browser of a standalone headset like the Meta Quest, so no PC is needed.
 
 ![The Unreal Engine version and the WebXR version of the Holodeck](images/holodeck-versions.png)
-
 *Left: the Unreal Engine version. Right: the WebXR version.*
 
 ## My role in the project
@@ -35,7 +33,7 @@ I was one of two student developers on the Holodeck and worked on the following 
 
 **Tech used:** Unreal Engine Blueprints, VaRest plugin, JSON over HTTP
 
-The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into structured JSON commands. I built the Unreal Engine side that receives these commands over HTTP and executes them. It's a Blueprint system that loops through a batch of commands and runs SPAWN, EDIT, DELETE, UNDO or REDO for each one. 
+The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into structured JSON commands (SPAWN, EDIT, DELETE, UNDO, REDO). I implemented the connection between the Node server and the Unreal Engine. To do so, I created a Blueprint script in Unreal Engine that receives the JSON commands array over HTTP using the VaRest plugin. 
 
 ![The voice pipeline and the Blueprint that runs the commands](images/ue-voice-pipeline.png)
 
@@ -45,10 +43,9 @@ The user's speech is transcribed with Whisper, and an LLM on our Node.js server 
 
 **Tech used:** Unreal Engine Blueprints, VR hand tracking, Meta Quest 2
 
-I added controller-free movement: a right-hand pinch teleports you, and a left-hand pinch moved left or right snap-turns you. For hand pointing, a line trace goes out from your index finger every frame, and the hit location and the tag of the object you point at are sent to the Node.js server. That gives the LLM enough context for commands like "spawn a cube here" or "delete this". I also added info widgets that float above every spawned object and always face the user.
+I added controller-free movement: a right-hand pinch teleports you, and a left-hand pinch moves you left or right in snap turns. For hand pointing, a line trace goes out from your index finger every frame, and the hit location and the tag of the object you point at are sent to the Node.js server. That gives the LLM enough context for commands like "spawn a cube here" or "delete this". I also added info widgets that float above every spawned object containing coordines, name, shape and other information and always face the user.
 
 ![Teleporting with a hand gesture](images/ue-hand-teleport.png)
-
 *Teleporting with a hand gesture.*
 
 ### 3. WebXR interaction layer
@@ -58,7 +55,6 @@ I added controller-free movement: a right-hand pinch teleports you, and a left-h
 I built everything the user does with their hands in the VR app. A ray from the right hand highlights the object you point at, and after a second a panel with its position, rotation and scale appears next to it. Making a fist (or pulling the trigger) locks the object through the Colyseus server, and other users see who locked it. Locked objects get move, rotate and scale gizmos made for VR: they scale with distance so they always look the same size, and the move and scale handles have bigger invisible hitboxes so they're easy to grab. Changes are synced to everyone in the room when you let go. The fist is detected by comparing the hand's joint distances with a recorded template.
 
 https://github.com/user-attachments/assets/00477ff3-b58e-489c-b687-5e675459b843
-
 *Locking an object and moving, rotating and scaling it with the VR gizmos.*
 
 ### 4. Mesh importance system
@@ -68,7 +64,6 @@ https://github.com/user-attachments/assets/00477ff3-b58e-489c-b687-5e675459b843
 The Holodeck's AI looks at the scene to understand commands like "put a table in front of me", but sending it every object on every request wastes bandwidth and tokens. So I built a system that gives each visible object a relevance score from 0 to 1 every frame, based on how close it is, how close it is to where you're looking and how close it is to where you're pointing. Only objects that score 0.6 or higher are sent to the AI. I also made a debug view that colors the important objects green and the rest red.
 
 https://github.com/user-attachments/assets/d5640645-429d-4a94-82e8-c64e035ed68e
-
 *The debug view in action: green objects get sent to the AI, red ones don't.*
 
 ### 5. Text-to-3D generation and mesh labelling
@@ -78,9 +73,7 @@ https://github.com/user-attachments/assets/d5640645-429d-4a94-82e8-c64e035ed68e
 This pipeline turns a text prompt into a 3D object in the shared room. Everyone in the room immediately sees a placeholder box while a worker sends the prompt to MeshyAI. When MeshyAI calls our webhook back 30-120 seconds later, the model is downloaded, simplified to about 10k triangles, uploaded to MinIO and swapped in for the placeholder. After that, a labelling job renders the mesh from six sides in headless Chromium, tags the renders with the RAM++ vision model and saves the tags and a prompt embedding in ChromaDB. When someone later asks for something similar, the saved mesh is reused instead of generating a new one.
 
 ![The placeholder box while generating, then the finished mesh](images/meshgen-placeholder-to-mesh.png)
-
 *The placeholder box while the mesh is generating, and the finished mesh.*
 
 ![Decimation log](images/meshgen-decimation-log.png)
-
 *A 623k-triangle mesh from MeshyAI simplified to under 10k.*
