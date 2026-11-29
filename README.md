@@ -6,6 +6,10 @@ This repo describes the work I did on the Holodeck during my one-year internship
 
 The Holodeck is an AI-powered XR tool where multiple people can work together in the same virtual space and build a 3D scene with their voice and hand gestures. You can say something like "put a table in front of me", and an AI on the server turns that into commands that spawn, move or change objects in the scene. It's developed at the Trans Realities Lab, Design Academy Eindhoven's research lab for collaborative XR.
 
+<!-- VIDEO: drag FullDemo.mp4 onto this line in the GitHub editor -->
+
+*A demo of the Unreal Engine version: objects are moved, spawned and deleted with voice commands.*
+
 The first version was built in Unreal Engine, which looks great but only runs on a powerful PC. In the second half of my internship we rebuilt it as a WebXR app that runs in the browser of a standalone headset like the Meta Quest, so no PC is needed.
 
 ![The Unreal Engine version and the WebXR version of the Holodeck](images/holodeck-versions.png)
@@ -20,13 +24,12 @@ I was one of two student developers on the Holodeck and worked on the following 
 
 1. [Voice-controlled object manipulation](#1-voice-controlled-object-manipulation)
 2. [VR navigation and hand pointing](#2-vr-navigation-and-hand-pointing)
-3. [Custom meshes and materials](#3-custom-meshes-and-materials)
 
 **WebXR version**
 
-4. [WebXR interaction layer](#4-webxr-interaction-layer)
-5. [Mesh importance system](#5-mesh-importance-system)
-6. [Text-to-3D generation and mesh labelling](#6-text-to-3d-generation-and-mesh-labelling)
+3. [WebXR interaction layer](#3-webxr-interaction-layer)
+4. [Mesh importance system](#4-mesh-importance-system)
+5. [Text-to-3D generation and mesh labelling](#5-text-to-3d-generation-and-mesh-labelling)
 
 ### 1. Voice-controlled object manipulation
 
@@ -48,37 +51,27 @@ I added controller-free movement: a right-hand pinch teleports you, and a left-h
 
 *Teleporting with a hand gesture.*
 
-### 3. Custom meshes and materials
-
-**Tech used:** Unreal Engine Blueprints, dynamic material instances, Node.js, LLM prompting
-
-At first you could only spawn cubes. I extended the JSON commands with a mesh name, color, roughness, metalness and a texture, so a user can say something like "spawn a green pipe with a fiery texture that's shiny". In Unreal, the Blueprint loads the mesh asynchronously and gives every object its own dynamic material instance with those values, for both SPAWN and EDIT. On startup, Unreal also scans its mesh and texture folders and sends the names to the Node.js server, which adds them to the LLM prompt so the model only uses assets that actually exist.
-
-![A SPAWN command with a custom mesh and material](images/ue-custom-mesh-command.png)
-
-*A SPAWN command with a custom mesh and material.*
-
-### 4. WebXR interaction layer
+### 3. WebXR interaction layer
 
 **Tech used:** TypeScript, Babylon.js, WebXR hand tracking, Colyseus
 
 I built everything the user does with their hands in the VR app. A ray from the right hand highlights the object you point at, and after a second a panel with its position, rotation and scale appears next to it. Making a fist (or pulling the trigger) locks the object through the Colyseus server, and other users see who locked it. Locked objects get move, rotate and scale gizmos made for VR: they scale with distance so they always look the same size, and the move and scale handles have bigger invisible hitboxes so they're easy to grab. Changes are synced to everyone in the room when you let go. The fist is detected by comparing the hand's joint distances with a recorded template.
 
-<img src="images/webxr-gizmo.png" alt="A locked object with the rotation gizmo and its info panel" width="600">
+<!-- VIDEO: drag DemoWeb.mp4 onto this line in the GitHub editor -->
 
-*A locked object with the rotation gizmo and its info panel.*
+*Locking an object and moving, rotating and scaling it with the VR gizmos.*
 
-### 5. Mesh importance system
+### 4. Mesh importance system
 
 **Tech used:** TypeScript, Babylon.js
 
 The Holodeck's AI looks at the scene to understand commands like "put a table in front of me", but sending it every object on every request wastes bandwidth and tokens. So I built a system that gives each visible object a relevance score from 0 to 1 every frame, based on how close it is, how close it is to where you're looking and how close it is to where you're pointing. Only objects that score 0.6 or higher are sent to the AI. I also made a debug view that colors the important objects green and the rest red.
 
-![Mesh importance debug view](images/mesh-importance-debug.png)
+<!-- VIDEO: drag ImportanceDemo.mp4 onto this line in the GitHub editor -->
 
-*The debug view: green objects get sent to the AI, red ones don't.*
+*The debug view in action: green objects get sent to the AI, red ones don't.*
 
-### 6. Text-to-3D generation and mesh labelling
+### 5. Text-to-3D generation and mesh labelling
 
 **Tech used:** Node.js, MeshyAI API, BullMQ, Redis, MinIO, meshoptimizer, Puppeteer, Python (FastAPI), RAM++, ChromaDB, Ollama
 
