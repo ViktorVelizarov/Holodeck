@@ -74,10 +74,16 @@ https://github.com/user-attachments/assets/d5640645-429d-4a94-82e8-c64e035ed68e
 
 There is a list of predefined objects for use, but users can also add custom objects to the scene just by describing them with a voice command, example, "spawn a tree in front of me". The server sends the description to MeshyAI's text-to-3D API. MeshyAI calls our webhook when the 3D model is ready. The model is then downloaded and simplified from hundreds of thousands of triangles to about 10k, so it runs smoothly on a standalone headset. Finally, it's uploaded to our MinIO file storage and swapped in for the placeholder in the VR scene.
 
-In order for the custom objects created by users to later be reused, for example when the user says "spawn a tree" again, there needs to be a way to label them after they're generated. I built a script that labels every new 3D model, so it can be reused. It renders each newly generated model from six sides in a headless browser and takes 6 pictures, which are then sent to a RAM++ vision model that tags what it sees in those images. The tags are saved in ChromaDB. When someone later asks to spawn an object, first the database is searched for an object with similar tags, and it is spawned if available instead of generating a new custom object.
-
 ![The placeholder box while generating, then the finished mesh](images/meshgen-placeholder-to-mesh.png)
-*The placeholder box while the mesh is generating, and the finished mesh.*
+*The placeholder box while the object is generating, and the finished object.*
 
 ![Decimation log](images/meshgen-decimation-log.png)
-*A 623k-triangle mesh from MeshyAI simplified to under 10k.*
+*A 623k-triangle object from MeshyAI simplified to under 10k.*
+
+In order for the custom objects created by users to later be reused, for example, when the user says "spawn a tree" again, there needs to be a way to label them after they're generated. I built a script that labels every new 3D model, so it can be reused. It renders each newly generated model from six sides in a headless browser and takes 6 pictures, which are then sent to a RAM++ vision model that tags what it sees in those images. The tags are saved in ChromaDB. When someone later asks to spawn an object, first the database is searched for an object with similar tags, and it is spawned if available instead of generating a new custom object.
+
+<img width="1152" height="766" alt="image" src="https://github.com/user-attachments/assets/3d7519b6-f224-4816-bef0-971014f97cf0" />
+*The labelling script renders every new 3D model from six sides.*
+
+<img width="563" height="452" alt="image" src="https://github.com/user-attachments/assets/cd9c9771-4c03-4f4b-b5c4-631111bbd236" />
+*The tags the RAM++ AI model came up with for this tree.*
