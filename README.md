@@ -32,7 +32,7 @@ I was one of two student developers on the Holodeck and worked on the following 
 
 **Tech used:** Unreal Engine Blueprints, VaRest plugin, JSON over HTTP
 
-The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into JSON commands. I built the Unreal Engine side that receives these commands over HTTP and executes them. It's a Blueprint system that loops through a batch of commands and runs SPAWN, EDIT, DELETE, UNDO or REDO for each one. 
+The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into structured JSON commands. I built the Unreal Engine side that receives these commands over HTTP and executes them. It's a Blueprint system that loops through a batch of commands and runs SPAWN, EDIT, DELETE, UNDO or REDO for each one. 
 
 ![The voice pipeline and the Blueprint that runs the commands](images/ue-voice-pipeline.png)
 
@@ -42,7 +42,7 @@ The user's speech is transcribed with Whisper, and an LLM on our Node.js server 
 
 **Tech used:** Unreal Engine Blueprints, VR hand tracking, Meta Quest 2
 
-I moved the Holodeck from a regular third-person Unreal project into a VR project and migrated all the existing features over. Then I added controller-free movement: a right-hand pinch teleports you, and a left-hand pinch moved left or right snap-turns you. For hand pointing, a line trace goes out from your index finger every frame, and the hit location and the tag of the object you point at are sent to the Node.js server. That gives the LLM enough context for commands like "spawn a cube here" or "delete this". I also added info widgets that float above every spawned object and always face the user.
+I added controller-free movement: a right-hand pinch teleports you, and a left-hand pinch moved left or right snap-turns you. For hand pointing, a line trace goes out from your index finger every frame, and the hit location and the tag of the object you point at are sent to the Node.js server. That gives the LLM enough context for commands like "spawn a cube here" or "delete this". I also added info widgets that float above every spawned object and always face the user.
 
 ![Teleporting with a hand gesture](images/ue-hand-teleport.png)
 
