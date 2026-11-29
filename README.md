@@ -6,7 +6,7 @@ This repo describes the work I did on the Holodeck during my one-year internship
 
 The Holodeck is an AI-powered XR tool where multiple people can work together in the same virtual space and build a 3D scene with their voice and hand gestures. You can say something like "put a table in front of me", and an AI on the server turns that into commands that spawn, move or change objects in the scene. It's developed at the Trans Realities Lab, Design Academy Eindhoven's research lab for collaborative XR.
 
-<!-- VIDEO: drag FullDemo.mp4 onto this line in the GitHub editor -->
+https://github.com/user-attachments/assets/8ad09a5a-558b-4e15-b4d1-13a17b73ee4d
 
 *A demo of the Unreal Engine version: objects are moved, spawned and deleted with voice commands.*
 
@@ -57,7 +57,7 @@ I added controller-free movement: a right-hand pinch teleports you, and a left-h
 
 I built everything the user does with their hands in the VR app. A ray from the right hand highlights the object you point at, and after a second a panel with its position, rotation and scale appears next to it. Making a fist (or pulling the trigger) locks the object through the Colyseus server, and other users see who locked it. Locked objects get move, rotate and scale gizmos made for VR: they scale with distance so they always look the same size, and the move and scale handles have bigger invisible hitboxes so they're easy to grab. Changes are synced to everyone in the room when you let go. The fist is detected by comparing the hand's joint distances with a recorded template.
 
-<!-- VIDEO: drag DemoWeb.mp4 onto this line in the GitHub editor -->
+https://github.com/user-attachments/assets/00477ff3-b58e-489c-b687-5e675459b843
 
 *Locking an object and moving, rotating and scaling it with the VR gizmos.*
 
@@ -67,7 +67,7 @@ I built everything the user does with their hands in the VR app. A ray from the 
 
 The Holodeck's AI looks at the scene to understand commands like "put a table in front of me", but sending it every object on every request wastes bandwidth and tokens. So I built a system that gives each visible object a relevance score from 0 to 1 every frame, based on how close it is, how close it is to where you're looking and how close it is to where you're pointing. Only objects that score 0.6 or higher are sent to the AI. I also made a debug view that colors the important objects green and the rest red.
 
-<!-- VIDEO: drag ImportanceDemo.mp4 onto this line in the GitHub editor -->
+https://github.com/user-attachments/assets/d5640645-429d-4a94-82e8-c64e035ed68e
 
 *The debug view in action: green objects get sent to the AI, red ones don't.*
 
