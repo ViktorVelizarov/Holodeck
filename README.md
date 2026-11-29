@@ -22,13 +22,13 @@ I was one of two student developers on the Holodeck and worked on the following 
 **Unreal Engine version**
 
 1. [Voice-controlled object manipulation](#1-voice-controlled-object-manipulation)
-2. [VR navigation and hand pointing](#2-vr-navigation-and-hand-pointing)
+2. [VR navigation and hand tracking](#2-vr-navigation-and-hand-tracking)
 
 **WebXR version**
 
-3. [WebXR interaction layer](#3-webxr-interaction-layer)
+3. [Migrating the app from Unreal Engine to web](#3-migrating-the-app-from-unreal-engine-to-web)
 4. [Mesh importance system](#4-mesh-importance-system)
-5. [Text-to-3D generation and mesh labelling](#5-text-to-3d-generation-and-mesh-labelling)
+5. [Custom 3D object generation + labelling](#5-custom-3d-object-generation--labelling)
 
 ### 1. Voice-controlled object manipulation
 
@@ -74,7 +74,7 @@ https://github.com/user-attachments/assets/d5640645-429d-4a94-82e8-c64e035ed68e
 
 There is a list of predefined objects for use, but users can also add custom objects to the scene just by describing them with a voice command, example, "spawn a tree in front of me". The server sends the description to MeshyAI's text-to-3D API. MeshyAI calls our webhook when the 3D model is ready. The model is then downloaded and simplified from hundreds of thousands of triangles to about 10k, so it runs smoothly on a standalone headset. Finally, it's uploaded to our MinIO file storage and swapped in for the placeholder in the VR scene.
 
-<img width="1145" height="360" alt="image" src="https://github.com/user-attachments/assets/bc2aa2a9-c3e0-42b8-942b-15557dff6528" />
+![Generated custom object in scene](images/meshgen-placeholder-to-mesh.png)
 *The placeholder box while the object is generating, and the finished object.*
 
 ![Decimation log](images/meshgen-decimation-log.png)
@@ -85,5 +85,5 @@ In order for the custom objects created by users to later be reused, for example
 ![The new mesh rendered from six sides](images/labelling-six-views.png)
 *The labelling script renders every new 3D model from six sides.*
 
-<img width="563" height="452" alt="image" src="https://github.com/user-attachments/assets/cd9c9771-4c03-4f4b-b5c4-631111bbd236" />
+![Tags generated for the mesh](images/labelling-tags.png)
 *The tags the RAM++ AI model came up with for this tree.*
