@@ -33,7 +33,7 @@ I was one of two student developers on the Holodeck and worked on the following 
 
 **Tech used:** Unreal Engine Blueprints, VaRest plugin, JSON over HTTP
 
-The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into structured JSON commands (SPAWN, EDIT, DELETE, UNDO, REDO). I implemented the connection between the Node server and the Unreal Engine. To do so, I created a Blueprint script in Unreal Engine that receives the JSON commands array over HTTP using the VaRest plugin. 
+The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into structured JSON commands (SPAWN, EDIT, DELETE, UNDO, REDO). I implemented the connection between the Node server and the Unreal Engine. To do so, I created a Blueprint script in Unreal Engine that receives the JSON commands array over HTTP using the VaRest plugin. The script parses the array and runs each command through its own logic: SPAWN creates an object with the given position, rotation, and scale; EDIT changes only the values that were sent and keeps the rest, and DELETE removes the object. The given commands are executed on the currently pointed-at object. UNDO and REDO reverse or repeat the whole last batch of commands, not just one.
 
 ![The voice pipeline and the Blueprint that runs the commands](images/ue-voice-pipeline.png)
 
