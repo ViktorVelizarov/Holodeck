@@ -74,7 +74,7 @@ https://github.com/user-attachments/assets/d5640645-429d-4a94-82e8-c64e035ed68e
 
 There is a list of predefined objects for use, but users can also add custom objects to the scene just by describing them with a voice command, example, "spawn a tree in front of me". The server sends the description to MeshyAI's text-to-3D API. MeshyAI calls our webhook when the 3D model is ready. The model is then downloaded and simplified from hundreds of thousands of triangles to about 10k, so it runs smoothly on a standalone headset. Finally, it's uploaded to our MinIO file storage and swapped in for the placeholder in the VR scene.
 
-![The placeholder box while generating, then the finished mesh](images/meshgen-placeholder-to-mesh.png)
+<img width="1145" height="360" alt="image" src="https://github.com/user-attachments/assets/bc2aa2a9-c3e0-42b8-942b-15557dff6528" />
 *The placeholder box while the object is generating, and the finished object.*
 
 ![Decimation log](images/meshgen-decimation-log.png)
