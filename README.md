@@ -32,18 +32,18 @@ I was one of two student developers on the Holodeck and worked on the following 
 
 ### 1. Voice-controlled object manipulation
 
-**Tech used:** Unreal Engine Blueprints, VaRest plugin, JSON over HTTP
+**Tech used:** Unreal Engine, Node.js, VaRest plugin
 
-The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into structured JSON commands (SPAWN, EDIT, DELETE, UNDO, REDO). I implemented the connection between the Node server and the Unreal Engine. To do so, I created a Blueprint script in Unreal Engine that receives the JSON commands array over HTTP using the VaRest plugin. The script parses the array and runs each command through its own logic: SPAWN creates an object with the given position, rotation, and scale; EDIT changes only the values that were sent and keeps the rest, and DELETE removes the object. The given commands are executed on the currently pointed-at object. UNDO and REDO reverse or repeat the whole last batch of commands, not just one.
+The user's speech is transcribed with Whisper, and an LLM on our Node.js server turns it into structured JSON commands (SPAWN, EDIT, DELETE, UNDO, REDO). I implemented the connection between the Node server and the Unreal Engine. To do so, I created a script in Unreal Engine that receives the JSON commands array over HTTP using the VaRest plugin. The script parses the array and runs each command through its own logic: SPAWN creates an object with the given position, rotation, and scale; EDIT changes only the values that were sent and keeps the rest; and DELETE removes the object. The given commands are executed on the currently pointed-at object. UNDO and REDO reverse or repeat the whole last batch of commands, not just one.
 
 ![The voice pipeline and the Blueprint that runs the commands](images/ue-voice-pipeline.png)
 *Left: the voice pipeline, with my part circled. Right: the Blueprint that runs the commands.*
 
-### 2. VR navigation and hand pointing
+### 2. VR navigation and hand tracking
 
-**Tech used:** Unreal Engine Blueprints, VR hand tracking, Meta Quest 2
+**Tech used:** Unreal Engine, Meta Quest 2
 
-I added controller-free movement: a right-hand pinch teleports you, and a left-hand pinch moves you left or right in snap turns. For hand pointing, a line trace goes out from your index finger every frame, and the hit location and the tag of the object you point at are sent to the Node.js server. That gives the LLM enough context for commands like "spawn a cube here" or "delete this". I also added info widgets that float above every spawned object containing coordines, name, shape and other information and always face the user.
+I added controller-free movement: a right-hand pinch teleports you, and a left-hand pinch moves you left or right in snap turns. For hand pointing, a line trace goes out from your index finger every frame, and the hit location and the tag of the object you point at are sent to the Node.js server. That gives the LLM enough context for commands like "spawn a cube here" or "delete this". I also added info widgets that float above every spawned object, containing coordinates, name, shape, and other information, and always face the user.
 
 ![Teleporting with a hand gesture](images/ue-hand-teleport.png)
 *Teleporting with a hand gesture.*
