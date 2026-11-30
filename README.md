@@ -4,7 +4,7 @@ This repo describes the work I did on the Holodeck during my internship at the T
 
 ## What is the Holodeck
 
-The Holodeck is an AI-powered XR collaboration tool where multiple people can work together in the same virtual space and build a 3D scene with their voice and hand gestures. You can say something like "put a table in front of me", and an AI on the server turns that into commands that spawn, move or change objects in the scene. It's developed at the Trans Realities Lab as a way to let people easily collaborate online on creating/designing different environments.
+The Holodeck is an AI-powered XR collaboration tool where multiple people can work together in the same virtual space and build a 3D scene with their voice and hand gestures. You can say something like "put a table in front of me", and an AI on the server turns that into structured JSON commands that spawn, move, or change objects in the VR scene. It's developed at the Trans Realities Lab as a way to let people easily collaborate online on creating/designing different environments.
 
 https://github.com/user-attachments/assets/8ad09a5a-558b-4e15-b4d1-13a17b73ee4d
 
